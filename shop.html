@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop & Cart | Wannabe Clothing - Order via WhatsApp</title>
+  <meta name="description" content="Shop Wannabe Clothing plain streetwear. Select your color and size (M to XXL), add to cart, and checkout seamlessly via WhatsApp.">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="shop">
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar">
+        <a href="index.html" class="brand-group" aria-label="Wannabe Clothing Home">
+          <img src="images/logo.jpeg" alt="Wannabe Clothing WNNB Circular Logo" class="brand-logo-img" onerror="this.onerror=null; this.src=DEFAULT_PLACEHOLDER_IMG;">
+          <div class="brand-info">
+            <span class="brand-name">WANNABE<span>.</span></span>
+            <span class="brand-tagline">wanna be your favorite</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="nav-menu" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="collection.html" class="nav-link">Collection</a>
+          <a href="shop.html" class="nav-link active">Shop & Cart</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Right Actions: Cart & Mobile Hamburger -->
+        <div class="header-actions">
+          <a href="#cart" class="cart-icon-btn" aria-label="View Shopping Cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge" style="display: none;">0</span>
+          </a>
+
+          <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li class="mobile-nav-item"><a href="collection.html" class="mobile-nav-link">Collection</a></li>
+        <li class="mobile-nav-item"><a href="shop.html" class="mobile-nav-link active">Shop & Cart</a></li>
+        <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About Us</a></li>
+        <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="shop-layout">
+        
+        <!-- Left Column: Product Selection & Detail -->
+        <section class="product-detail-card" aria-label="Product Details and Selection">
+          
+          <!-- Product Switcher -->
+          <div class="product-switcher">
+            <span class="product-switcher-label">Select Piece:</span>
+            <div class="product-switcher-pills" id="product-switcher-pills">
+              <!-- Dynamically rendered buttons for all 5 products -->
+            </div>
+          </div>
+
+          <!-- Product Gallery -->
+          <div class="detail-gallery">
+            <div class="detail-main-img-wrap">
+              <img src="images/boxy-tee-black.jpeg" 
+                   alt="Product Preview" 
+                   id="detail-main-img" 
+                   class="detail-main-img"
+                   onerror="this.onerror=null; this.src=DEFAULT_PLACEHOLDER_IMG;">
+            </div>
+            <div class="detail-thumbnails" id="detail-thumbnails">
+              <!-- Thumbnails for available colors -->
+            </div>
+          </div>
+
+          <!-- Product Info -->
+          <div style="margin-bottom: 1.5rem;">
+            <div class="badge badge-primary" id="detail-product-category" style="margin-bottom: 0.5rem;">Tees</div>
+            <h1 class="headline-streetwear" id="detail-product-name" style="font-size: 2rem; margin-bottom: 0.5rem;">Boxy Tee</h1>
+            <div class="product-card-price" id="detail-product-price" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Rp 89.000</div>
+            <p id="detail-product-desc" style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 0.75rem;">
+              The definitive daily streetwear tee.
+            </p>
+            <div id="detail-product-material" class="product-card-material" style="font-size: 0.9rem; margin-bottom: 0;"></div>
+          </div>
+
+          <!-- Color Selector -->
+          <div class="selection-group">
+            <div class="selection-title">
+              <span>Color</span>
+              <span id="active-color-name" style="color:var(--color-primary); font-weight:700;">Black</span>
+            </div>
+            <div class="color-options" id="color-options-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="selection-group">
+            <div class="selection-title">
+              <span>Select Size</span>
+              <span style="font-size:0.8rem; text-transform:none; color:var(--color-muted);">Relaxed Boxy Fit</span>
+            </div>
+            <div class="size-options" id="size-options-container">
+              <!-- Dynamically populated: M, L, XL, XXL -->
+            </div>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="selection-group">
+            <div class="selection-title">
+              <span>Quantity</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="qty-control">
+                <button type="button" class="qty-btn" id="qty-minus-btn" aria-label="Decrease quantity">−</button>
+                <input type="number" id="product-qty-input" class="qty-input" value="1" min="1" max="99" aria-label="Item quantity">
+                <button type="button" class="qty-btn" id="qty-plus-btn" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add to Cart Action -->
+          <div style="margin-top: 2rem;">
+            <button type="button" class="btn btn-primary btn-block btn-lg" id="add-to-cart-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              Add to Shopping Cart
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Column: Cart & WhatsApp Checkout Form -->
+        <section class="cart-checkout-panel" id="cart" aria-label="Shopping Cart and WhatsApp Checkout">
+          
+          <!-- Cart Items Card -->
+          <div class="panel-card">
+            <div class="panel-title">
+              <h3>Shopping Cart</h3>
+              <span class="badge badge-primary">Order Summary</span>
+            </div>
+
+            <!-- Empty State -->
+            <div class="cart-empty-state" id="cart-empty-state" style="display: none;">
+              <div class="cart-empty-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </div>
+              <h4>Your Cart is Empty</h4>
+              <p>Pick a piece on the left to start building your streetwear rotation.</p>
+            </div>
+
+            <!-- Items Container -->
+            <div class="cart-items-list" id="cart-items-container">
+              <!-- Cart rows populated via script.js -->
+            </div>
+
+            <!-- Totals Section -->
+            <div class="cart-summary-totals" id="cart-summary-section">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal-val" style="font-weight: 700;">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span style="color: var(--color-muted); font-size: 0.85rem;">Calculated via WhatsApp</span>
+              </div>
+              <div class="summary-row total-row">
+                <span>Total Estimated</span>
+                <span id="cart-grand-total-val">Rp 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Checkout Form Card -->
+          <div class="panel-card" id="checkout-card">
+            <div class="panel-title">
+              <h3>Delivery Details</h3>
+              <span class="badge badge-accent">Direct via WhatsApp</span>
+            </div>
+
+            <form id="checkout-form" novalidate>
+              <div class="form-group">
+                <label for="checkout-name" class="form-label">Full Name <span class="required">*</span></label>
+                <input type="text" id="checkout-name" class="form-control" placeholder="e.g., Ismail Pratama" required>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-phone" class="form-label">Active WhatsApp Number <span class="required">*</span></label>
+                <input type="tel" id="checkout-phone" class="form-control" placeholder="e.g., 082137119056" required>
+                <p class="form-help">Used to send tracking and invoice confirmations.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-address" class="form-label">Complete Shipping Address <span class="required">*</span></label>
+                <textarea id="checkout-address" class="form-control" rows="3" placeholder="Street name, house number, district, city, postal code" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-notes" class="form-label">Order Notes (Optional)</label>
+                <input type="text" id="checkout-notes" class="form-control" placeholder="Special delivery instructions or requests">
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp btn-block btn-lg" style="margin-top: 1.25rem;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm.01 17.72a8.21 8.21 0 01-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.32a8.17 8.17 0 01-1.25-4.34c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"/>
+                </svg>
+                Checkout via WhatsApp
+              </button>
+              <p style="text-align: center; font-size: 0.8rem; color: var(--color-muted); margin-top: 0.75rem;">
+                Opens a formatted order message directly to WhatsApp <strong>0821-3711-9056</strong>.
+              </p>
+            </form>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-group">
+            <img src="images/logo.jpeg" alt="Wannabe Clothing Logo" class="brand-logo-img" onerror="this.onerror=null; this.src=DEFAULT_PLACEHOLDER_IMG;">
+            <div class="brand-info">
+              <span class="brand-name">WANNABE<span>.</span></span>
+              <span class="brand-tagline">wanna be your favorite</span>
+            </div>
+          </div>
+          <p class="footer-tagline">
+            Plain streetwear essentials. Clean cuts, relaxed boxy drape, and everyday comfort in sizes M to XXL.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="collection.html" class="footer-link">Collection</a></li>
+            <li><a href="shop.html" class="footer-link">Shop & Cart</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Order & Support</h4>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="https://wa.me/6282137119056" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp: 0821-3711-9056</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:ismailppib19@gmail.com" class="footer-link">ismailppib19@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Wannabe Clothing. All rights reserved.</p>
+        <p>Wanna be your favorite.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
