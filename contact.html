@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Wannabe Clothing - Get in Touch</title>
+  <meta name="description" content="Reach out to Wannabe Clothing via WhatsApp (0821-3711-9056) or email (ismailppib19@gmail.com). We are here to help with your orders and inquiries.">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar">
+        <a href="index.html" class="brand-group" aria-label="Wannabe Clothing Home">
+          <img src="images/logo.jpeg" alt="Wannabe Clothing WNNB Circular Logo" class="brand-logo-img" onerror="this.onerror=null; this.src=DEFAULT_PLACEHOLDER_IMG;">
+          <div class="brand-info">
+            <span class="brand-name">WANNABE<span>.</span></span>
+            <span class="brand-tagline">wanna be your favorite</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="nav-menu" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="collection.html" class="nav-link">Collection</a>
+          <a href="shop.html" class="nav-link">Shop & Cart</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+        </nav>
+
+        <!-- Right Actions: Cart & Mobile Hamburger -->
+        <div class="header-actions">
+          <a href="shop.html#cart" class="cart-icon-btn" aria-label="View Shopping Cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge" style="display: none;">0</span>
+          </a>
+
+          <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li class="mobile-nav-item"><a href="collection.html" class="mobile-nav-link">Collection</a></li>
+        <li class="mobile-nav-item"><a href="shop.html" class="mobile-nav-link">Shop & Cart</a></li>
+        <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About Us</a></li>
+        <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link active">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-primary">Get in Touch</div>
+          <h1 class="headline-streetwear" style="margin-top: 0.5rem;">CONTACT WANNABE</h1>
+          <p class="section-subtitle">
+            Have questions about fits, stock availability, or a custom order? Message us directly on WhatsApp or drop us an email.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Form -->
+          <div class="panel-card">
+            <h2 class="headline-streetwear" style="font-size: 1.5rem; margin-bottom: 0.5rem;">SEND A MESSAGE</h2>
+            <p style="font-size: 0.9rem; color: var(--color-muted); margin-bottom: 1.5rem;">
+              Filling out this form will prepare a prefilled message directly into WhatsApp.
+            </p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name <span class="required">*</span></label>
+                <input type="text" id="contact-name" class="form-control" placeholder="e.g., Ismail Pratama" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" id="contact-email" class="form-control" placeholder="e.g., name@example.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message <span class="required">*</span></label>
+                <textarea id="contact-message" class="form-control" rows="5" placeholder="How can we help you?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp btn-block btn-lg" style="margin-top: 1rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm.01 17.72a8.21 8.21 0 01-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.32a8.17 8.17 0 01-1.25-4.34c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"/>
+                </svg>
+                Send Message via WhatsApp
+              </button>
+            </form>
+          </div>
+
+          <!-- Direct Channels -->
+          <div class="contact-info-card">
+            <div>
+              <h2 class="headline-streetwear" style="font-size: 1.5rem; margin-bottom: 0.5rem;">DIRECT CHANNELS</h2>
+              <p style="font-size: 0.9rem; color: var(--color-muted);">
+                Quickest replies via WhatsApp chat during active hours.
+              </p>
+            </div>
+
+            <!-- WhatsApp Direct Card -->
+            <div class="direct-channel">
+              <div class="channel-icon wa">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm.01 17.72a8.21 8.21 0 01-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.32a8.17 8.17 0 01-1.25-4.34c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"/>
+                </svg>
+              </div>
+              <div class="channel-content">
+                <h4>WhatsApp Support</h4>
+                <p>Chat directly with our team for consultations, sizing advice, and custom inquiries.</p>
+                <a href="https://wa.me/6282137119056?text=Hi%20Wannabe%20Clothing%2C%20I%20have%20an%20inquiry%20regarding%20your%20streetwear." target="_blank" rel="noopener noreferrer" class="channel-link">
+                  0821-3711-9056 →
+                </a>
+              </div>
+            </div>
+
+            <!-- Email Direct Card -->
+            <div class="direct-channel">
+              <div class="channel-icon mail">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="channel-content">
+                <h4>Official Email</h4>
+                <p>For detailed inquiries, invoices, or business correspondence.</p>
+                <a href="mailto:ismailppib19@gmail.com" class="channel-link">
+                  ismailppib19@gmail.com →
+                </a>
+              </div>
+            </div>
+
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--color-border);">
+              <a href="https://wa.me/6282137119056" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-group">
+            <img src="images/logo.jpeg" alt="Wannabe Clothing Logo" class="brand-logo-img" onerror="this.onerror=null; this.src=DEFAULT_PLACEHOLDER_IMG;">
+            <div class="brand-info">
+              <span class="brand-name">WANNABE<span>.</span></span>
+              <span class="brand-tagline">wanna be your favorite</span>
+            </div>
+          </div>
+          <p class="footer-tagline">
+            Plain streetwear essentials. Clean cuts, relaxed boxy drape, and everyday comfort in sizes M to XXL.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="collection.html" class="footer-link">Collection</a></li>
+            <li><a href="shop.html" class="footer-link">Shop & Cart</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Order & Support</h4>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="https://wa.me/6282137119056" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp: 0821-3711-9056</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:ismailppib19@gmail.com" class="footer-link">ismailppib19@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Wannabe Clothing. All rights reserved.</p>
+        <p>Wanna be your favorite.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
