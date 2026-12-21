@@ -30,6 +30,9 @@
       gap: 1rem;
       margin-top: 2rem;
     }
+    @media (min-width: 700px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
     .gallery-item {
       position: relative;
       aspect-ratio: 1 / 1;
@@ -215,13 +218,6 @@
             atau cukup tambah nama file di daftar GALLERY_IMAGES pada script di bawah.
           -->
           <div class="gallery-grid" id="gallery-grid"></div>
-
-          <!-- Kolom tambah gambar (preview lokal sementara) -->
-          <div class="gallery-upload">
-            <label for="gallery-input" class="btn btn-outline">+ Tambah Gambar Baru</label>
-            <input type="file" id="gallery-input" accept="image/jpeg,image/png,image/webp" multiple>
-            <span class="gallery-hint" id="gallery-hint">Bisa pilih lebih dari satu gambar. Preview bersifat sementara; agar permanen, simpan di folder <strong>images/</strong> dan daftarkan namanya.</span>
-          </div>
         </div>
 
         <!-- Size and Fit Guide -->
@@ -347,8 +343,6 @@
       ];
 
       var grid  = document.getElementById('gallery-grid');
-      var input = document.getElementById('gallery-input');
-      var hint  = document.getElementById('gallery-hint');
       if (!grid) return;
 
       function addItem(src, alt, removable) {
@@ -379,16 +373,6 @@
 
       GALLERY_IMAGES.forEach(function (src, i) {
         addItem(src, 'Wannabe Clothing gallery ' + (i + 1), false);
-      });
-
-      input.addEventListener('change', function () {
-        var files = Array.prototype.slice.call(input.files || []);
-        files.forEach(function (file) {
-          if (file.type.indexOf('image/') !== 0) return;
-          addItem(URL.createObjectURL(file), file.name, true);
-        });
-        hint.textContent = files.length + ' gambar ditambahkan (preview sementara, hilang saat halaman dimuat ulang).';
-        input.value = '';
       });
     })();
   </script>
