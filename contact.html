@@ -94,6 +94,39 @@
     }
     .pick-input:checked ~ .pick-name { color: var(--color-accent, #F0245F); }
 
+
+    /* Pilihan warna: muncul setelah produk dipilih, berupa slider */
+    .color-panel { display: none; }
+    .color-panel.is-open { display: block; animation: colorIn 0.3s ease; }
+    @keyframes colorIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+    .color-slider { position: relative; display: flex; align-items: center; gap: 0.5rem; }
+    .color-track {
+      flex: 1;
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 0.35rem 0.25rem 0.6rem;
+      scrollbar-width: thin;
+    }
+    .color-track .pick-item { flex: 0 0 104px; scroll-snap-align: start; }
+    @media (min-width: 520px) { .color-track .pick-item { flex-basis: 120px; } }
+    .color-arrow {
+      flex: 0 0 auto;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      background: #fff;
+      color: var(--color-ink, #0F172A);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .color-arrow:hover { background: var(--color-soft-blue); }
+    .color-title { font-size: 0.8rem; color: var(--color-muted); margin-bottom: 0.4rem; }
+
     .channel-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     @media (min-width: 700px) { .channel-grid { grid-template-columns: 1fr 1fr; } }
     .contact-extra { margin-top: 2.5rem; }
@@ -199,6 +232,18 @@
                   <span class="form-label">Which product? <span class="required">*</span></span>
                   <div class="pick-grid" id="product-picker" role="radiogroup" aria-label="Product to report"></div>
                   <div class="form-error">Please choose the product you are reporting.</div>
+                </div>
+
+                <!-- Pilihan warna: muncul setelah produk dipilih -->
+                <div class="form-group color-panel" id="c-color-group">
+                  <span class="form-label">Which color? <span class="required">*</span></span>
+                  <div class="color-title" id="color-title"></div>
+                  <div class="color-slider">
+                    <button type="button" class="color-arrow" id="color-prev" aria-label="Previous colors">&#8249;</button>
+                    <div class="color-track" id="color-track" role="radiogroup" aria-label="Color to report"></div>
+                    <button type="button" class="color-arrow" id="color-next" aria-label="Next colors">&#8250;</button>
+                  </div>
+                  <div class="form-error">Please choose the color.</div>
                 </div>
 
                 <div class="form-row">
@@ -477,6 +522,59 @@
         });
       }
 
+      // ---- Pilihan warna (slider) muncul setelah produk dipilih ----
+      var colorGroup = document.getElementById('c-color-group');
+      var colorTrack = document.getElementById('color-track');
+      var colorTitle = document.getElementById('color-title');
+
+      function showColors(p) {
+        colorTrack.innerHTML = '';
+        colorTitle.textContent = p.name + ' \u2014 ' + p.colors.length + ' colors, swipe or use the arrows';
+        p.colors.forEach(function (c) {
+          var label = document.createElement('label');
+          label.className = 'pick-item';
+
+          var input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'complaint-color';
+          input.value = c.name;
+          input.className = 'pick-input';
+
+          var photo = document.createElement('span');
+          photo.className = 'pick-photo';
+          var img = document.createElement('img');
+          img.src = c.image;
+          img.alt = p.name + ' - ' + c.name;
+          img.loading = 'lazy';
+          img.onerror = function () { wnnbImgFallback(img); };
+          photo.appendChild(img);
+
+          var name = document.createElement('span');
+          name.className = 'pick-name';
+          name.textContent = c.name;
+
+          label.appendChild(input);
+          label.appendChild(photo);
+          label.appendChild(name);
+          colorTrack.appendChild(label);
+        });
+        colorTrack.scrollLeft = 0;
+        colorGroup.querySelector('.form-error').classList.remove('is-visible');
+        colorGroup.classList.remove('is-open');
+        void colorGroup.offsetWidth;            // ulangi animasi saat ganti produk
+        colorGroup.classList.add('is-open');
+      }
+
+      function slideColors(dir) {
+        colorTrack.scrollBy({ left: dir * colorTrack.clientWidth * 0.8, behavior: 'smooth' });
+      }
+      document.getElementById('color-prev').addEventListener('click', function () { slideColors(-1); });
+      document.getElementById('color-next').addEventListener('click', function () { slideColors(1); });
+
+      colorTrack.addEventListener('change', function () {
+        colorGroup.querySelector('.form-error').classList.remove('is-visible');
+      });
+
       // ---- Helper ----
       function val(id) { return document.getElementById(id).value.trim(); }
 
@@ -509,6 +607,11 @@
         var groupProduct = document.getElementById('c-product-group');
         groupProduct.querySelector('.form-error').classList.toggle('is-visible', !chosen);
         bad = !chosen || bad;
+        var chosenColor = complaintForm.querySelector('input[name="complaint-color"]:checked');
+        if (chosen) {
+          colorGroup.querySelector('.form-error').classList.toggle('is-visible', !chosenColor);
+          bad = !chosenColor || bad;
+        }
         if (bad) return;
 
         var lines = [
@@ -517,7 +620,8 @@
           'Type: Product Complaint',
           'Name: ' + val('c-name'),
           'Email: ' + val('c-email'),
-          'Product: ' + chosen.value
+          'Product: ' + chosen.value,
+          'Color: ' + chosenColor.value
         ];
         if (val('c-size'))  lines.push('Size: ' + val('c-size'));
         if (val('c-order')) lines.push('Order No./Date: ' + val('c-order'));
@@ -526,8 +630,10 @@
       });
 
       // Hapus pesan error produk begitu pelanggan memilih
-      picker.addEventListener('change', function () {
+      picker.addEventListener('change', function (e) {
         document.getElementById('c-product-group').querySelector('.form-error').classList.remove('is-visible');
+        var p = (typeof PRODUCTS !== 'undefined') && PRODUCTS.filter(function (x) { return x.name === e.target.value; })[0];
+        if (p) showColors(p);
       });
 
       // ---- Kritik dan saran ----
