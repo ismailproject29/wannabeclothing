@@ -43,14 +43,22 @@
     }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Lineup: satu foto model untuk setiap produk (tanpa harga dan deskripsi) */
+    /* Lineup: foto model setiap produk dalam semua warna (tanpa harga dan deskripsi) */
     .lineup-block { margin-top: 4.5rem; }
+    .lineup-product { margin-top: 2.5rem; }
+    .lineup-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+    }
     .lineup-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 1rem;
-      margin-top: 2rem;
+      margin-top: 1rem;
     }
     .lineup-item {
       display: block;
@@ -76,9 +84,9 @@
     .lineup-item:hover .lineup-photo img { transform: scale(1.04); }
     .lineup-name {
       display: block;
-      margin-top: 0.65rem;
+      margin-top: 0.55rem;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -87,7 +95,8 @@
       .lineup-item { flex-basis: calc((100% - 2rem) / 3); }
     }
     @media (min-width: 1000px) {
-      .lineup-item { flex-basis: calc((100% - 4rem) / 5); }
+      /* --n = jumlah warna produk, supaya satu baris penuh tanpa ruang kosong */
+      .lineup-item { flex-basis: calc((100% - (var(--n, 5) - 1) * 1rem) / var(--n, 5)); }
     }
   </style>
 </head>
@@ -237,13 +246,13 @@
           <div class="gallery-grid" id="gallery-grid"></div>
         </div>
 
-        <!-- Lineup: foto model setiap produk (diisi otomatis dari products.js) -->
+        <!-- Lineup: foto model setiap produk, semua warna (diisi otomatis dari products.js) -->
         <div class="lineup-block" id="lineup">
           <div class="section-header" style="margin-bottom: 0;">
             <div class="badge badge-accent">The Pieces</div>
             <h2 class="headline-streetwear" style="margin-top: 0.5rem;">THE WANNABE LINEUP</h2>
           </div>
-          <div class="lineup-grid" id="lineup-grid"></div>
+          <div id="lineup-list"></div>
         </div>
 
         <!-- Size and Fit Guide -->
@@ -384,33 +393,48 @@
         });
       }
 
-      // ---- Lineup: satu foto per produk, otomatis dari PRODUCTS (products.js) ----
-      var lineup = document.getElementById('lineup-grid');
-      if (lineup && typeof PRODUCTS !== 'undefined') {
+      // ---- Lineup: semua warna setiap produk, otomatis dari PRODUCTS (products.js) ----
+      var list = document.getElementById('lineup-list');
+      if (list && typeof PRODUCTS !== 'undefined') {
         PRODUCTS.forEach(function (p) {
-          var color = p.colors.filter(function (c) { return c.id === p.defaultColor; })[0] || p.colors[0];
+          var section = document.createElement('div');
+          section.className = 'lineup-product';
 
-          var link = document.createElement('a');
-          link.className = 'lineup-item';
-          link.href = 'shop.html?product=' + encodeURIComponent(p.slug);
-          link.setAttribute('aria-label', p.name);
+          var title = document.createElement('h3');
+          title.className = 'lineup-title';
+          title.textContent = p.name;
+          section.appendChild(title);
 
-          var photo = document.createElement('div');
-          photo.className = 'lineup-photo';
-          var img = document.createElement('img');
-          img.src = color.image;
-          img.alt = p.name;
-          img.loading = 'lazy';
-          img.onerror = function () { wnnbImgFallback(img); };
-          photo.appendChild(img);
+          var row = document.createElement('div');
+          row.className = 'lineup-grid';
+          row.style.setProperty('--n', p.colors.length);
 
-          var name = document.createElement('span');
-          name.className = 'lineup-name';
-          name.textContent = p.name;
+          p.colors.forEach(function (c) {
+            var link = document.createElement('a');
+            link.className = 'lineup-item';
+            link.href = 'shop.html?product=' + encodeURIComponent(p.slug);
+            link.setAttribute('aria-label', p.name + ' - ' + c.name);
 
-          link.appendChild(photo);
-          link.appendChild(name);
-          lineup.appendChild(link);
+            var photo = document.createElement('div');
+            photo.className = 'lineup-photo';
+            var img = document.createElement('img');
+            img.src = c.image;
+            img.alt = p.name + ' - ' + c.name;
+            img.loading = 'lazy';
+            img.onerror = function () { wnnbImgFallback(img); };
+            photo.appendChild(img);
+
+            var name = document.createElement('span');
+            name.className = 'lineup-name';
+            name.textContent = c.name;
+
+            link.appendChild(photo);
+            link.appendChild(name);
+            row.appendChild(link);
+          });
+
+          section.appendChild(row);
+          list.appendChild(section);
         });
       }
     })();
