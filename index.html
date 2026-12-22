@@ -249,19 +249,17 @@
 
         <div class="video-frame">
           <!--
-            KATAKUNCI FILE VIDEO (taruh di folder "videos/"):
-              videos/wannabe-promo.mp4    <- wajib
-              videos/wannabe-promo.webm   <- opsional
+            KATAKUNCI FILE VIDEO (taruh di folder utama, sejajar index.html):
+              wannabe-promo.mp4    <- wajib
               images/video-poster.jpeg    <- opsional (thumbnail sebelum diputar)
           -->
           <video id="brand-video" controls playsinline preload="metadata" poster="images/video-poster.jpeg">
-            <source src="videos/wannabe-promo.mp4" type="video/mp4">
-            <source src="videos/wannabe-promo.webm" type="video/webm">
+            <source src="wannabe-promo.mp4" type="video/mp4">
             Browser kamu tidak mendukung pemutaran video.
           </video>
           <div class="video-empty" id="video-empty">
             <strong>Video belum ditambahkan</strong>
-            <span>Simpan file video dengan nama <code>videos/wannabe-promo.mp4</code></span>
+            <span>Simpan file video dengan nama <code>wannabe-promo.mp4</code></span>
           </div>
         </div>
       </div>
