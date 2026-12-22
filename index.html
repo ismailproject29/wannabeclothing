@@ -253,7 +253,7 @@
               wannabe-promo.mp4    <- wajib
               images/video-poster.jpeg    <- opsional (thumbnail sebelum diputar)
           -->
-          <video id="brand-video" controls playsinline preload="metadata" poster="images/video-poster.jpeg">
+          <video id="brand-video" controls autoplay muted loop playsinline preload="auto" poster="images/video-poster.jpeg">
             <source src="wannabe-promo.mp4" type="video/mp4">
             Browser kamu tidak mendukung pemutaran video.
           </video>
@@ -368,6 +368,19 @@
         sources[sources.length - 1].addEventListener('error', function () { showEmpty(true); });
       }
       video.addEventListener('loadeddata', function () { showEmpty(false); });
+
+      // Autoplay (wajib muted agar diizinkan browser); putar saat terlihat, jeda saat keluar layar
+      video.muted = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+            else { video.pause(); }
+          });
+        }, { threshold: 0.4 }).observe(video);
+      } else {
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+      }
     })();
   </script>
 </body>
